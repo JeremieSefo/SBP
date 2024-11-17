@@ -46,12 +46,12 @@ disp('The red line is the analytic solution and the blue the numerical solution.
 %disp('The time-step is set to dt=1/80 and the end time of the simulation is t_1=4.')
 
 
- order=12;
+ order=0;
  while (order ~=2 &&  order ~=4 && order ~=6 && order ~=8 && order ~=10 && order ~=12)
  order = input('Order of accuracy explicit (2) (4) (6) (8) (10) (12): ');
  end
  
- m=100;
+ m=0;
  while ( m <=15 )
  m = input('How many grid-intervals (>15) : ');
  end
