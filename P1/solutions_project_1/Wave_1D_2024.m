@@ -101,6 +101,9 @@ for i=1:antal
     HI=inv(H);
     HI2=kron(I2,HI);
     LL=[kron(L_L,e_1');kron(L_R,e_m')]; % Dirichlet
+    e1=[1 0];e2=[0 1]; % Pick out variable
+    LL=[kron(e1,e_1');
+        kron(e2,e_m')];
     
    %LL=kron(I2,e_1'-e_m');  % Periodic
     P=eye(2*m)-HI2*LL'*inv(LL*HI2*LL')*LL;
