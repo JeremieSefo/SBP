@@ -20,7 +20,7 @@ n_step=1000;
 
 scrsz = get(0,'ScreenSize');
 figure('Position',[scrsz(3)/2 scrsz(4) scrsz(3)/2 scrsz(4)])
-%clc;
+%cl     c;
 
 vidObj = VideoWriter('Wave.avi');
 open(vidObj);
