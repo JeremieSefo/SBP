@@ -92,6 +92,13 @@ x12=[linspace(x_l,x_0,m1)',
     
             V=V+k/6*(w1+2*w2+2*w3+w4);
     
+            %t=t+k;
+            % 
+            % figure(10+i);
+            % plot(x,V(1:m),'r',x,V(m+1:n),'b--','LineWidth',1)
+            % title(['Numerical solution at t = ',num2str(t_1), ', m = ', num2str(m)]);
+            % legend('p','v')
+            % xlabel('x');
             t=t+k;
     
         end

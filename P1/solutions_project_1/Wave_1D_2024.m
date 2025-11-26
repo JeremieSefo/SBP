@@ -1,11 +1,11 @@
 % Project 1 in PDE course 2924
 % Solves the 1D Wave equations, 
-% C*u_t=A*u_x,
+% C*u_t + A*u_x = 0,
 %
 % A = [ 0 1    C = [ c1 0
 %       1 0]         0 c2]
 %
-% Cecking convergence
+% Checking convergence
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 clear all;
 close all;
@@ -32,7 +32,7 @@ A=[0 1
    1 0];
 
 
-L1=[1 0];L2=[0 1]; % Pick out variable
+L1=[1 0];L2=[0 1]; % Pick out variable: pressure p or velocity v
 
 
 L_L=L1;
@@ -43,7 +43,7 @@ rr=0.1; %Width of Gaussian
 T=10; %
 
 m_start=101;
-antal=5;
+antal=5; %number of frames?
 t_1=1.8;
 %t_1=0;
 
@@ -92,31 +92,42 @@ for i=1:antal
     %dt=1e-4;
    
     max_itter=floor(t_1/dt);
-   
+    
+    beta=0; %reaction term
     I2=eye(2);
-    e_1=zeros(m,1);e_1(1)=1;
-    e_m=zeros(m,1);e_m(m)=1;
+    e_1=zeros(m,1);e_1(1)=1; %picking left boundary x_l
+    e_m=zeros(m,1);e_m(m)=1; %picking right boundary x_r
     E=eye(m);
     Z=zeros(m);
     HI=inv(H);
     HI2=kron(I2,HI);
-    LL=[kron(L_L,e_1');kron(L_R,e_m')]; % Dirichlet
+    LL=[kron(L_L,e_1');kron(L_R,e_m')]; % Dirichlet, p=0, x_l and v=0, x_r
     e1=[1 0];e2=[0 1]; % Pick out variable
     LL=[kron(e1,e_1');
-        kron(e2,e_m')];
-    
+        kron(e1,e_m')]; % Dirichlet, p=0, x_l , x_r
+    % LL=[kron(e1+e2,e_1');
+    %     kron(e1-e2,e_m')]; % Characteristic BC, p+v=0, x_l ; p-v=0, x_r    
    %LL=kron(I2,e_1'-e_m');  % Periodic
     P=eye(2*m)-HI2*LL'*inv(LL*HI2*LL')*LL;
-    if (ordning==2 || ordning==4 || ordning==6 || ordning==8 || ordning==109 || ordning==111 || ordning==666 || ordning==888  || ordning==101)
-        %S=0.5*AD;
-        %S=0*AD;
-        S=0*D1;
-        Dp=D1+S;Dm=D1-S;
-        %Dp=D1;Dm=D1;
-    end
-      C=-P*[Z Dp;Dm Z]*P;
+    % if (ordning==2 || ordning==4 || ordning==6 || ordning==8 || ordning==109 || ordning==111 || ordning==666 || ordning==888  || ordning==101)
+    %     %S=0.5*AD;
+    %     %S=0*AD;
+    %     S=0*D1;
+    %     Dp=D1+S;Dm=D1-S;
+    %     %Dp=D1;Dm=D1;
+    %end
+      % Assume \beta = 0. So D = 0 : no reaction term. 
+      % Also, \rho = 1 = c. So, C = Identity
+      %M=-P*[Z Dp;Dm Z]*P; %Upwind: kron(A, Dx) with Dp = D+, Dm = D-
+      M=-P*[Z+beta*E Dp;Dm Z]*P; %Upwind: kron(A, Dx) with Dp = D+, Dm = D-
+      %SBP2_BV3;          %Central FD
+      %M=-P*[Z+beta*E D1;D1 Z]*P;
      
-      C=sparse(C);
+      C=sparse(M);
+%eigenvals(hx * M);
+% implay('Wave.avi', 1) 
+% plot(real(eig(M)), imag(eig(M)), 'o');
+
 
 
 
@@ -124,7 +135,7 @@ for i=1:antal
   
     
 felet=zeros(max_itter+1,1);	% Error vector
-
+% Till here, t = 0
 uc1=exp(-((x-t)/rr).^2)';
 uc2=-exp(-((x+t)/rr).^2)';
 
@@ -147,7 +158,7 @@ V(m+1:n,1)=uc2+uc1;
 felet(1)=sqrt(h)*norm(V-exakt);
 
      
-Plotta_Wave_1D; % Plott the solution and generate a movie
+%Plotta_Wave_1D; % Plott the solution and generate a movie
 
 %%
 %%%%%%%%%%%%% RK time integration %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

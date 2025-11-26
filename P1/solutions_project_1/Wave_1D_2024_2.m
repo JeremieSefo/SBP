@@ -42,7 +42,7 @@ CFL=0.05; %CFL=k/h
 rr=0.1; %Width of Gaussian
 T=10; %
 
-m_start=401;
+m_start=201;
 antal=1;
 t_1=1.5;
 
@@ -122,7 +122,9 @@ for i=1:antal
     end
       
   
-      C=-P*A*[Z Dp;Dm Z]*P;
+      %C=-P*A*[Z Dp;Dm Z]*P;
+      SBP2_BV3;          %Central FD
+      C=-P*A*[Z D1;D1 Z]*P;
       C=sparse(C);
 
 
